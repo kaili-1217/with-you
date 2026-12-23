@@ -9,7 +9,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&family=Noto+Sans+TC:wght@400;700;900&display=swap">
 <style>
-:root{color-scheme:light;--red:#d3322b;--deep:#a81f1f;--blue:#1c4a96;--sun:#ffc53d;--paper:#fffdf8;--ink:#2a1614}
+:root{color-scheme:light;--red:#d3322b;--deep:#a81f1f;--blue:#1c4a96;--sun:#ffc53d;--paper:#fffdf8;--ink:#2a1614;--on:#fff;--label:#a81f1f}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--red);color:var(--ink);font:16px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
 h1,h2,p{margin:0}h1,h2{font-weight:900;line-height:1.2;text-wrap:balance}h2{font-size:28px}
@@ -25,7 +25,7 @@ button.go{background:var(--blue);color:#fff}
 <body>
 
 <style>
-.top{color:#fff;padding-block:28px 48px}
+.top{color:var(--on);padding-block:28px 48px}
 .top>p{margin-bottom:18px;font-weight:700}
 .ticket{display:grid;grid-template-columns:minmax(0,1fr) 230px;color:var(--ink);position:relative;z-index:5}
 #dim{position:fixed;inset:0;max-width:none;background:#1a0606;opacity:0;pointer-events:none;transition:opacity .4s;z-index:4}
@@ -36,7 +36,7 @@ button.go{background:var(--blue);color:#fff}
 .words h1{font-size:clamp(30px,5.5vw,46px)}
 .words p{margin-top:10px}
 .stub{border-left:3px dashed var(--red);padding:24px 20px;display:flex;flex-direction:column;gap:14px;transition:transform .6s,rotate .6s}
-.stub b{display:block;font-size:14px;color:var(--deep)}
+.stub b{display:block;font-size:14px;color:var(--label)}
 .stub span{display:block;border-bottom:2px solid var(--ink);min-height:34px;font-size:20px;line-height:1.5;overflow-wrap:anywhere}
 .pad{align-self:flex-end;flex:none;position:relative;width:104px;height:104px;border:2px dashed #2a161466;border-radius:50%;display:grid;place-content:center;font-size:14px}
 .stamped .pad{border-color:transparent}
@@ -94,7 +94,7 @@ button.go{background:var(--blue);color:#fff}
 </style>
 <section class="done" id="done" hidden tabindex="-1">
   <h2>蓋好了，還差最後一步</h2>
-  <p>把票券圖片傳給送你這張券的人。對方收到才算兌換完成。</p>
+  <p>把票券圖片傳給送你這張券的人，讓對方知道你想做什麼。</p>
   <div class="row" style="margin-top:18px"><button type="button" id="again">打開票券圖片</button></div>
 </section>
 
@@ -130,7 +130,7 @@ textarea{resize:vertical}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .idea{background:var(--sun);border-radius:8px;padding:16px;margin-top:4px}
 .idea p{flex:1 1 220px;font-size:20px}
-#err{color:var(--deep);font-weight:700}
+#err{color:var(--label);font-weight:700}
 @media(max-width:560px){form{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="fill">
@@ -151,9 +151,9 @@ textarea{resize:vertical}
 </section>
 
 <style>
-.rules{color:#fff;padding-block:44px 60px}
+.rules{color:var(--on);padding-block:44px 60px}
 .rules ul{list-style:none;padding:0;margin-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0 32px}
-.rules li{border-top:2px dashed #ffffff90;padding:14px 0}
+.rules li{border-top:2px dashed color-mix(in srgb,currentColor 55%,transparent);padding:14px 0}
 </style>
 <section class="rules">
   <h2>兌換條款</h2>

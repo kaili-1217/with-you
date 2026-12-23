@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>陪你一件事 登機證</title>
+<meta name="robots" content="noindex">
+<meta property="og:title" content="陪你一件事兌換券">
+<meta property="og:description" content="你一直想做的那件事，我陪你。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&family=Noto+Sans+TC:wght@400;700;900&display=swap">
+<style>
+:root{color-scheme:light;--red:#0f2a5c;--deep:#071737;--blue:#1f5fd0;--sun:#ffa45c;--paper:#fff;--ink:#0f2a5c;--on:#fff;--label:#1f5fd0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--red);color:var(--ink);font:16px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}h1,h2{font-weight:900;line-height:1.2;text-wrap:balance}h2{font-size:28px}
+section{padding:40px max(5vw,16px)}section>*{max-width:880px;margin-inline:auto}
+.hand{font-family:"LXGW WenKai TC","Noto Sans TC",cursive;font-weight:700}
+button{font-family:inherit;font-size:16px;font-weight:700;line-height:1.3;min-height:48px;padding:10px 22px;border-radius:6px;border:2px solid var(--blue);background:none;color:var(--blue);cursor:pointer}
+button.go{background:var(--blue);color:#fff}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{color:var(--on);padding-block:28px 48px}
+.top>p{margin-bottom:18px;font-weight:700}
+.ticket{display:grid;grid-template-columns:minmax(0,1fr) 230px;color:var(--ink);position:relative;z-index:5}
+#dim{position:fixed;inset:0;max-width:none;background:#1a0606;opacity:0;pointer-events:none;transition:opacity .4s;z-index:4}
+#dim.on{opacity:.72;pointer-events:auto}
+.main,.stub{background:var(--paper);border-radius:14px;position:relative;box-shadow:0 10px 0 var(--deep)}.main{overflow:hidden}
+.main svg{display:block;width:100%;height:auto}
+.words{padding:20px 24px 24px}
+.words h1{font-size:clamp(30px,5.5vw,46px)}
+.words p{margin-top:10px}
+.stub{border-left:3px dashed var(--red);padding:24px 20px;display:flex;flex-direction:column;gap:14px;transition:transform .6s,rotate .6s}
+.stub b{display:block;font-size:14px;color:var(--label)}
+.stub span{display:block;border-bottom:2px solid var(--ink);min-height:34px;font-size:20px;line-height:1.5;overflow-wrap:anywhere}
+.pad{align-self:flex-end;flex:none;position:relative;width:104px;height:104px;border:2px dashed #2a161466;border-radius:50%;display:grid;place-content:center;font-size:14px}
+.stamped .pad{border-color:transparent}
+.stamp{position:absolute;inset:-2px;border:5px double var(--blue);border-radius:50%;display:grid;place-content:center;text-align:center;color:var(--blue);background:var(--paper);font-weight:900;font-size:20px;line-height:1.2;rotate:-14deg}
+.tool{position:absolute;left:-8px;bottom:-6px;width:120px;height:180px;opacity:0;pointer-events:none}
+.press .tool{animation:press 1.5s both}
+@keyframes press{0%{opacity:0;transform:translateY(-190px) rotate(-10deg);animation-timing-function:ease-out}25%{opacity:1;transform:translateY(-150px) rotate(-6deg)}38%{transform:translateY(-165px);animation-timing-function:cubic-bezier(.7,0,1,.6)}50%{transform:translateY(0) scaleY(.95)}66%{opacity:1;transform:translateY(0);animation-timing-function:ease-in-out}100%{opacity:0;transform:translateY(-190px) rotate(8deg)}}
+.hit{animation:hit .3s}
+@keyframes hit{20%{transform:translateY(7px)}50%{transform:translate(-3px,-2px)}75%{transform:translate(2px,1px)}}
+.torn .stub{transform:translateX(12px);rotate:2deg}
+@media(max-width:640px){.ticket{grid-template-columns:minmax(0,1fr)}.stub{border-left:0;border-top:3px dashed var(--red)}.torn .stub{transform:translateY(12px);rotate:-1.5deg}}
+</style>
+<style>
+.stub{background:#eaf2ff}.main{display:flex;flex-direction:column}.main .words{flex:1;display:flex;flex-direction:column;justify-content:space-between}.bar{background:#1f5fd0;color:#fff;padding:12px 24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;font-weight:900;font-size:19px}.bar small{font-size:15px;font-weight:700;align-self:center}.fly{display:flex;align-items:center;justify-content:space-between;gap:10px}.fly p{margin:0;font-size:14px}.fly strong{display:block;font-size:clamp(27px,6.4vw,52px);font-weight:900;line-height:1.2;white-space:nowrap}.main .fly svg{flex:0 1 150px;width:0;min-width:56px}.words h1{font-size:clamp(21px,3.4vw,27px);margin-top:16px}.cells{border-top:2px solid #1f5fd0;margin-top:14px}.cells{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0 0;padding-top:12px}.cells dt{font-size:14px}.cells dd{margin:0;font-size:22px;font-weight:900;line-height:1.35}@media(max-width:480px){.cells{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<div id="dim"></div>
+<section class="top">
+  <p>最後登機廣播：你一直想做的那件事，準備起飛。</p>
+  <div class="ticket" id="ticket">
+    <div class="main"><div class="bar"><span>陪你航空　登機證</span><small>機位已保留，我跟你一起</small></div><div class="words"><div class="fly"><p>出發<strong>沙發</strong></p><svg aria-hidden="true" viewBox="0 0 190 90"><path d="M6 80Q95-10 184 80" fill="none" stroke="#1f5fd0" stroke-width="4" stroke-dasharray="4 11" stroke-linecap="round"></path><circle cx="6" cy="80" r="6" fill="#1f5fd0"></circle><circle cx="184" cy="80" r="6" fill="#ff7a3d"></circle><path d="M126 35q8 0 8 5t-8 5h-20l-17 25h-9l8-25H70l-8 10h-7l5-15-5-15h7l8 10h18l-8-25h9l17 25z" fill="#1f5fd0"></path></svg><p>抵達<strong>任何地方</strong></p></div><h1>你一直想做的那件事，我陪你。</h1><dl class="cells"><div><dt>同行旅客</dt><dd>我</dd></div><div><dt>座位</dt><dd>你旁邊</dd></div><div><dt>登機時間</dt><dd>你說了算</dd></div><div><dt>行李</dt><dd>帶心情</dd></div></dl></div></div>
+    <div class="stub" id="stub">
+      <div><b>旅客姓名</b><span class="hand" id="t-name"></span></div>
+      <div><b>航班編號</b><span class="hand" id="t-no"></span></div>
+      <div><b>目的地</b><span class="hand" id="t-wish"></span></div>
+      <div class="pad">報到章
+        <div class="stamp" id="stamp" hidden>已兌換<small id="t-date"></small></div>
+        <svg class="tool" viewBox="0 0 120 180" aria-hidden="true"><path d="M42 50q18 14 36 0l8 82H34z" fill="#a8642f"/><path d="M64 56q8-1 14-6l8 82H68z" fill="#7d4520"/><circle cx="60" cy="32" r="29" fill="#c07a3e"/><path d="M68 4a29 29 0 0 1 0 56q14-26 0-56z" fill="#96562a"/><ellipse cx="49" cy="22" rx="8" ry="5" fill="#e2a468"/><rect x="14" y="130" width="92" height="26" rx="6" fill="#2a1614"/><rect x="8" y="154" width="104" height="18" rx="4" style="fill:var(--blue)"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.done{background:var(--blue);color:#fff}
+.done p{margin-top:8px}
+.done textarea{border-color:#fff;margin:18px auto}
+.done button{background:var(--sun);border-color:var(--sun);color:var(--ink)}
+</style>
+<section class="done" id="done" hidden tabindex="-1">
+  <h2>報到完成，還差最後一步</h2>
+  <p>把票券圖片傳給送你這張券的人，讓對方知道你想做什麼。</p>
+  <div class="row" style="margin-top:18px"><button type="button" id="again">打開票券圖片</button></div>
+</section>
+
+<style>
+dialog{border:0;border-radius:14px;padding:20px;width:min(460px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:var(--paper);color:var(--ink);text-align:center}
+dialog::backdrop{background:#1a0606cc}
+dialog h2{font-size:26px}
+dialog p{margin-top:6px}
+dialog img{display:block;max-width:100%;max-height:52dvh;margin:14px auto;border-radius:8px;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
+dialog .row{justify-content:center;margin-top:14px}
+dialog textarea{text-align:left;font-size:16px}
+</style>
+<dialog id="pop" aria-labelledby="pop-h">
+  <h2 id="pop-h">把這張券傳給我</h2>
+  <p>按下面的按鈕把圖片傳給我，或<b>長按圖片</b>儲存。</p>
+  <img id="pic" alt="蓋好章的兌換券圖片">
+  <p id="nopic" hidden>圖片沒有產生成功，請截圖票券，或改用文字訊息。</p>
+  <p>長按沒反應？直接截圖也可以。</p>
+  <div class="row"><button type="button" class="go" id="share" hidden>傳送圖片</button><button type="button" id="save">儲存圖片</button></div>
+  <div class="row"><button type="button" id="copy">改用文字訊息</button><button type="button" id="close">關閉</button></div>
+  <p id="copied" role="status"></p>
+  <textarea id="msg-o" rows="9" readonly hidden aria-label="兌換訊息"></textarea>
+</dialog>
+
+<style>
+.fill{background:var(--paper)}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:22px}
+.wide{grid-column:1/-1}
+label{display:block;font-weight:700}
+label small{font-weight:400;font-size:14px}
+input,textarea,select{display:block;width:100%;margin-top:6px;padding:11px 12px;font-family:inherit;font-size:16px;font-weight:400;line-height:1.5;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:6px;min-height:48px}
+textarea{resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.idea{background:var(--sun);border-radius:8px;padding:16px;margin-top:4px}
+.idea p{flex:1 1 220px;font-size:20px}
+#err{color:var(--label);font-weight:700}
+@media(max-width:560px){form{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="fill">
+  <h2>填寫你的目的地</h2>
+  <form id="form" novalidate>
+    <label>你的名字<input id="f-name" maxlength="20" autocomplete="off"></label>
+    <label>卡片編號 <small>參考實體票券（若無，可以空白）</small><input id="f-no" maxlength="10" autocomplete="off"></label>
+    <label class="wide">一直想做，但還沒做的事<textarea id="f-wish" rows="3" maxlength="120"></textarea></label>
+    <div class="wide idea row">
+      <p class="hand" id="idea" aria-live="polite">還沒想到？抽一張靈感。</p>
+      <button type="button" id="draw">抽靈感</button>
+      <button type="button" id="use" hidden>就這個</button>
+    </div>
+    <label>想什麼時候去<select id="f-when"><option>還沒決定，一起討論</option><option>越快越好</option><option>找個週末</option><option>找個連假</option><option>等天氣剛好的時候</option></select></label>
+    <label>為什麼一直沒做 <small>可以不填</small><input id="f-why" maxlength="60" autocomplete="off"></label>
+    <div class="wide row"><button class="go">完成報到</button><span id="err" role="alert"></span></div>
+  </form>
+</section>
+
+<style>
+.rules{color:var(--on);padding-block:44px 60px}
+.rules ul{list-style:none;padding:0;margin-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0 32px}
+.rules li{border-top:2px dashed color-mix(in srgb,currentColor 55%,transparent);padding:14px 0}
+</style>
+<section class="rules">
+  <h2>兌換條款</h2>
+  <ul>
+    <li>我不能用「沒空」當理由拒絕你，但可以跟你另外約時間。</li>
+    <li>想做的事不能影響或傷害任何人，不能違反善良風俗與道德，更不能涉及危險或違法行為。</li>
+    <li>花費太高、會讓我荷包見底的事情，需要另外討論。</li>
+    <li>一張券限兌換一件事，有效期限以實體票券上寫的為準；如果我有另外告訴過你，請以我說的為準。</li>
+    <li>本人保留修改及解釋以上條款的權利。</li>
+  </ul>
+</section>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const ideas=["凌晨出發，去看一次日出", "學會做一道一直想吃的菜", "去一個從沒去過的城市", "找一家店，把菜單上沒點過的都點一遍", "去爬一座一直說要爬的山", "整天不看手機，只散步聊天", "去看一場現場演出", "回一次以前的學校", "一起去上一堂樂器體驗課", "去夜市，每攤只買一樣，吃到走不動", "一天跑三家一直想去的咖啡廳", "玩一整天桌遊", "騎腳踏車，騎到不想騎為止", "隨便跳上一班火車，在沒去過的站下車", "去海邊坐著，什麼都不做", "找個沒有光害的地方看星星", "去辦那件一直拖著的事", "一起整理房間，丟掉十樣東西", "監督彼此運動一個月", "把一直想讀的那本書讀完，再聊一個下午", "拍一組正式的合照", "寫一封信給十年後的自己", "重拍一張小時候的照片"];
+let last=-1,timers=[],run=0;
+const after=(ms,f)=>timers.push(setTimeout(f,ms));
+const val=i=>$(i).value.trim();
+function sync(){
+  $("t-name").textContent=val("f-name");$("t-no").textContent=val("f-no");$("t-wish").textContent=val("f-wish");
+  run++;timers.forEach(clearTimeout);timers=[];$("dim").classList.remove("on");$("stamp").hidden=true;$("ticket").classList.remove("torn","stamped","press","hit");$("done").hidden=true;$("err").textContent="";
+}
+const wait=(p,ms)=>Promise.race([p,new Promise(f=>setTimeout(f,ms))]);
+async function draw(day){
+  // 橫式票券：左側主券為預先產生的 main.png，願望與副券在這裡寫上去
+  const C={"names": ["旅客姓名", "航班編號"], "when": "登機時間", "slot": {"x": 43, "y": 208, "w": 684, "h": 112, "max": 42, "color": "#0f2a5c", "label": "目的地", "lc": "#1f5fd0"}, "side": {"bg": "#eaf2ff", "line": "#1f5fd0", "label": "#1f5fd0", "ink": "#0f2a5c", "stamp": "#1f5fd0"}},S=2,M=30,W=1080,H=450,TX=767,sans='"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif',hand='"LXGW WenKai TC",'+sans;
+  const one=i=>val(i).replace(/\s+/g," "),wish=one("f-wish"),why=one("f-why"),foot=why?74:M;
+  const rows=[[C.names[0],one("f-name")],[C.names[1],one("f-no")],[C.when,val("f-when")]].filter(r=>r[1]),all=wish+why+day+rows.flat().join("");
+  const im=new Image();im.src="main.png";
+  await Promise.all([im.decode(),wait(Promise.all([document.fonts.load('700 30px "LXGW WenKai TC"',all),document.fonts.load('900 40px "Noto Sans TC"',"已兌換說好了，你要陪我。"+all),document.fonts.load('700 18px "Noto Sans TC"',"一直沒做是因為："+all)]).catch(()=>{}),2500)]);
+  const css=getComputedStyle(document.documentElement),v=n=>css.getPropertyValue(n).trim(),c=document.createElement("canvas"),x=c.getContext("2d");
+  c.width=(W+2*M)*S;c.height=(H+M+foot)*S;x.scale(S,S);x.fillStyle=v("--red");x.fillRect(0,0,W+2*M,H+M+foot);x.translate(M,M);
+  const wrap=(t,w)=>{const o=[];let l="";for(const ch of t){if(l&&x.measureText(l+ch).width>w&&!"，。、！？".includes(ch)){o.push(l);l=""}l+=ch}return o.push(l),o};
+  const fit=(t,f,max,min,w,h,lh)=>{for(let z=max;;z--){x.font=f[0]+" "+z+"px "+f[1];const ls=wrap(t,w);if(z<=min||ls.length*z*lh<=h)return[z,ls]}};
+  x.drawImage(im,0,0,TX,H);
+  const s=C.slot;let y0=s.y,h0=s.h;
+  if(s.label){x.fillStyle=s.lc;x.font="700 20px "+sans;x.fillText(s.label,s.x,y0+20);y0+=30;h0-=30}
+  const[z,ls]=fit(wish,["900",sans],s.max,12,s.w,h0,1.2);x.fillStyle=s.color;
+  const y1=s.mid?y0+(h0-ls.length*z*1.2)/2:y0;ls.forEach((l,i)=>x.fillText(l,s.x,y1+z*(1.0+i*1.2)));
+  const d=C.side;x.fillStyle=d.bg;x.fillRect(TX,0,W-TX,H);if(d.foot){x.fillStyle=d.foot;x.fillRect(TX,267,W-TX,H-267)}
+  x.strokeStyle=d.line;x.lineWidth=3;x.strokeRect(1.5,1.5,W-3,H-3);
+  x.lineWidth=4;x.setLineDash([12,9]);x.beginPath();x.moveTo(TX,0);x.lineTo(TX,d.foot?267:H);x.stroke();if(d.foot){x.strokeStyle="#fff";x.beginPath();x.moveTo(TX,267);x.lineTo(TX,H);x.stroke()}x.setLineDash([]);
+  const l=TX+28,r=W-28;let y=14;
+  for(const[k,t]of rows){
+    x.fillStyle=d.label;x.font="700 18px "+sans;x.fillText(k,l,y+20);
+    let n=30;do x.font="700 "+n+"px "+hand;while(x.measureText(t).width>r-l&&--n>12);
+    x.fillStyle=d.ink;x.fillText(t,l,y+54);x.fillRect(l,y+65,r-l,2);y+=80;
+  }
+  x.fillStyle=d.foot?"#fff":d.stamp;x.font="700 20px "+sans;x.fillText("說好了，",l,386);x.fillText("你要陪我。",l,414);
+  x.save();x.translate(r-70,356);if(d.foot){x.fillStyle="#fff";x.beginPath();x.arc(0,0,78,0,7);x.fill()}x.rotate(-.24);x.strokeStyle=x.fillStyle=d.stamp;x.textAlign="center";
+  x.lineWidth=5;x.beginPath();x.arc(0,0,68,0,7);x.stroke();x.lineWidth=2.5;x.beginPath();x.arc(0,0,60,0,7);x.stroke();
+  x.font="900 30px "+sans;x.fillText("已兌換",0,4);x.font="700 18px "+sans;x.fillText(day,0,30);x.restore();
+  if(why){const[k,ws]=fit("一直沒做是因為："+why,["700",sans],20,14,W-20,48,1.35);x.fillStyle=v("--on");ws.forEach((t,i)=>x.fillText(t,4,H+30+i*k*1.35))}
+  return c.toDataURL("image/png");
+}
+const show=()=>{$("copied").textContent="";$("msg-o").hidden=true;if(!$("pop").open)$("pop").showModal();$("pop").scrollTop=0};
+$("again").onclick=show;
+let file=null;
+const ready=u=>{
+  file=null;$("save").hidden=!u;$("share").hidden=true;if(!u)return;
+  const b=atob(u.split(",")[1]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);
+  file=new File([a],"coupon.png",{type:"image/png"});
+  try{$("share").hidden=!navigator.canShare?.({files:[file]})}catch{}
+};
+$("share").onclick=async()=>{try{await navigator.share({files:[file]})}catch(e){if(e.name!=="AbortError")$("copied").textContent="這個瀏覽器不能直接傳送，請長按圖片儲存"}};
+$("save").onclick=()=>{const l=document.createElement("a"),h=URL.createObjectURL(file);l.href=h;l.download="兌換券.png";document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(h),10000);$("copied").textContent="如果沒有開始下載，請長按圖片儲存"};
+$("close").onclick=()=>$("pop").close();
+$("form").addEventListener("input",sync);
+$("form").addEventListener("change",sync);
+$("draw").onclick=()=>{let n;do n=Math.floor(Math.random()*ideas.length);while(n===last);last=n;$("idea").textContent=ideas[n];$("draw").textContent="再抽一張";$("use").hidden=false};
+$("use").onclick=()=>{$("f-wish").value=ideas[last];$("f-wish").dispatchEvent(new Event("input",{bubbles:true}))};
+$("form").onsubmit=e=>{
+  e.preventDefault();
+  const miss=!val("f-name")?"f-name":!val("f-wish")?"f-wish":"";
+  if(miss){$("err").textContent=miss==="f-name"?"先寫下你的名字":"先寫下想做的事，或抽一張靈感";$(miss).focus();return}
+  const d=new Date(),day=d.getFullYear()+"/"+(d.getMonth()+1)+"/"+d.getDate();
+  sync();$("t-date").textContent=day;
+  $("msg-o").value=["我要兌換！","","持有人："+val("f-name"),val("f-no")&&"編號："+val("f-no"),"想做的事："+val("f-wish"),"時間："+val("f-when"),val("f-why")&&"一直沒做是因為："+val("f-why"),"兌換日期："+day,"","說好了，你要陪我。"].filter((x,i)=>x||i===1||i===8).join("\n");
+  const me=run,pic=wait(draw(day).catch(()=>null),6000);
+  const pop=async()=>{const u=await pic;if(me!==run)return;$("pic").hidden=!u;$("nopic").hidden=!!u;if(u)$("pic").src=u;ready(u);$("done").hidden=false;show()};
+  const T=$("ticket").classList,ink=()=>{$("stamp").hidden=false;T.add("stamped")},end=()=>{T.remove("press","hit");$("dim").classList.remove("on");pop()};
+  document.activeElement?.blur();
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches){ink();T.add("torn");end();$("stub").scrollIntoView({block:"center"});return}
+  $("dim").classList.add("on");
+  $("stub").scrollIntoView({behavior:"smooth",block:"center"});
+  after(800,()=>T.add("press"));
+  after(1550,()=>{ink();T.add("hit")});
+  after(2400,()=>T.add("torn"));
+  after(3300,end);
+};
+$("copy").onclick=async()=>{
+  try{await navigator.clipboard.writeText($("msg-o").value);$("copied").textContent="文字已複製，去貼給我吧"}
+  catch{$("msg-o").hidden=false;$("msg-o").focus();$("msg-o").select();$("copied").textContent="請長按下面的文字複製"}
+};
+}
+</script>
+</body>
+</html>

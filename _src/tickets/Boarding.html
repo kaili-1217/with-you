@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>D 登機證</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1080px; height: 450px; box-sizing: border-box; position: relative; display: flex; overflow: hidden; background: #ffffff; color: #0f2a5c; border: 3px solid #1f5fd0; font-family: 'Noto Sans TC', sans-serif;">
+<div style="width: 764px; flex: none; display: flex; flex-direction: column">
+<div style="height: 70px; flex: none; background: #1f5fd0; color: #ffffff; box-sizing: border-box; padding: 0 40px; display: flex; align-items: center; justify-content: space-between; font-size: 26px; font-weight: 900"><span>陪你航空　登機證</span><span style="font-size: 20px; font-weight: 700">機位已保留，我跟你一起</span></div>
+<div style="flex-grow: 1; box-sizing: border-box; padding: 24px 40px 28px; display: flex; flex-direction: column; justify-content: space-between">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 20px">
+<div style="flex: none; font-size: 20px; color: #3b4a63">出發<div style="font-size: 64px; font-weight: 900; line-height: 1.15; color: #0f2a5c">沙發</div></div>
+<svg aria-hidden="true" viewBox="0 0 190 90" style="width: 180px; height: 86px; flex: none"><path d="M6 80Q95-10 184 80" fill="none" stroke="#1f5fd0" stroke-width="4" stroke-dasharray="4 11" stroke-linecap="round"></path><circle cx="6" cy="80" r="6" fill="#1f5fd0"></circle><circle cx="184" cy="80" r="6" fill="#ff7a3d"></circle><path d="M126 35q8 0 8 5t-8 5h-20l-17 25h-9l8-25H70l-8 10h-7l5-15-5-15h7l8 10h18l-8-25h9l17 25z" fill="#1f5fd0"></path></svg>
+<div style="flex: none; font-size: 20px; color: #3b4a63">抵達<div style="font-size: 64px; font-weight: 900; line-height: 1.15; color: #0f2a5c">任何地方</div></div>
+</div>
+<h1 style="margin: 0; font-size: 30px; font-weight: 900; line-height: 1.3">你一直想做的那件事，我陪你。</h1>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; border-top: 2px solid #1f5fd0; padding-top: 14px"><div style="font-size: 18px; color: #3b4a63">同行旅客<div style="font-size: 27px; font-weight: 900; line-height: 1.35; color: #0f2a5c">我</div></div><div style="font-size: 18px; color: #3b4a63">座位<div style="font-size: 27px; font-weight: 900; line-height: 1.35; color: #0f2a5c">你旁邊</div></div><div style="font-size: 18px; color: #3b4a63">登機時間<div style="font-size: 27px; font-weight: 900; line-height: 1.35; color: #0f2a5c">你說了算</div></div><div style="font-size: 18px; color: #3b4a63">行李<div style="font-size: 27px; font-weight: 900; line-height: 1.35; color: #0f2a5c">帶心情</div></div></div>
+</div>
+</div>
+<div style="position: relative; flex-grow: 1; box-sizing: border-box; background: #eaf2ff; border-left: 4px dashed #1f5fd0; padding: 26px 28px; display: flex; flex-direction: column; justify-content: space-between; ">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="height: 50px; border-bottom: 2px solid #0f2a5c; font-size: 18px; font-weight: 700; color: #0f2a5c">旅客姓名</div>
+<div style="height: 50px; border-bottom: 2px solid #0f2a5c; font-size: 18px; font-weight: 700; color: #0f2a5c">航班編號</div>
+<div style="height: 50px; border-bottom: 2px solid #0f2a5c; font-size: 18px; font-weight: 700; color: #0f2a5c">有效期限</div>
+</div>
+<div style="display: flex; align-items: flex-end; gap: 14px">
+<img src="/_blob/bf2446fb754f5c69a2c67e0ebb055fac" alt="兌換網頁 QR code" style="width: 156px; height: 156px; flex: none">
+<p style="margin: 0 0 8px; font-size: 20px; font-weight: 700; line-height: 1.4; color: #0f2a5c">線上<br>報到</p>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1080,"height":450}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
