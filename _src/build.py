@@ -102,6 +102,9 @@ def qrsvg(url):
     d=''.join(f'M{x} {y}h1v1h-1z' for y in range(n) for x in range(n) if m[y][x])
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 -3 {n+6} {n+6}" width="390" height="390" shape-rendering="crispEdges"><rect x="-3" y="-3" width="{n+6}" height="{n+6}" fill="#fff"/><path fill="#111" d="{d}"/></svg>'
 for k,t in T.items():build(k,t)
+# 夕陽版與首頁相同，另外放一份在 sunset/
+os.makedirs(R+'/sunset',exist_ok=True);open(R+'/sunset/index.html','w').write(base)
+os.makedirs(R+'/_src/qr',exist_ok=True);open(R+'/_src/qr/sunset.svg','w').write(qrsvg(SITE+'sunset/'))
 with sync_playwright() as p:
     b=p.chromium.launch();g=b.new_page(viewport={'width':1080,'height':450},device_scale_factor=2)
     for k,t in T.items():
