@@ -79,7 +79,7 @@ button.go{background:var(--blue);color:#fff}
       <div><b>編號</b><span class="hand" id="t-no"></span></div>
       <div><b>想做的事</b><span class="hand" id="t-wish"></span></div>
       <div class="pad">蓋章處
-        <div class="stamp" id="stamp" hidden>已蓋章<small id="t-date"></small></div>
+        <div class="stamp" id="stamp" hidden>已兌換<small id="t-date"></small></div>
         <svg class="tool" viewBox="0 0 120 180" aria-hidden="true"><path d="M42 50q18 14 36 0l8 82H34z" fill="#a8642f"/><path d="M64 56q8-1 14-6l8 82H68z" fill="#7d4520"/><circle cx="60" cy="32" r="29" fill="#c07a3e"/><path d="M68 4a29 29 0 0 1 0 56q14-26 0-56z" fill="#96562a"/><ellipse cx="49" cy="22" rx="8" ry="5" fill="#e2a468"/><rect x="14" y="130" width="92" height="26" rx="6" fill="#2a1614"/><rect x="8" y="154" width="104" height="18" rx="4" fill="#1c4a96"/></svg>
       </div>
     </div>
@@ -184,7 +184,7 @@ async function draw(day){
   const one=i=>val(i).replace(/\s+/g," "),wish=one("f-wish"),why=one("f-why");
   const rows=[["持有人",one("f-name")],["編號",one("f-no")],["時間",val("f-when")]].filter(r=>r[1]);
   const all=wish+why+day+rows.flat().join("");
-  await wait(Promise.all([document.fonts.load('700 30px "LXGW WenKai TC"',all),document.fonts.load('900 40px "Noto Sans TC"',"你一直想做的那件事，我陪你。已蓋章說好了要"+all),document.fonts.load('700 18px "Noto Sans TC"',"一直沒做是因為："+all)]).catch(()=>{}),2500);
+  await wait(Promise.all([document.fonts.load('700 30px "LXGW WenKai TC"',all),document.fonts.load('900 40px "Noto Sans TC"',"你一直想做的那件事，我陪你。已兌換說好了要"+all),document.fonts.load('700 18px "Noto Sans TC"',"一直沒做是因為："+all)]).catch(()=>{}),2500);
   const c=document.createElement("canvas"),x=c.getContext("2d");
   c.width=(W+2*M)*S;c.height=(H+2*M)*S;x.scale(S,S);
   x.fillStyle="#d3322b";x.fillRect(0,0,W+2*M,H+2*M);x.translate(M,M);
@@ -210,7 +210,7 @@ async function draw(day){
   x.fillStyle="#1c4a96";x.font="700 20px "+sans;x.fillText("說好了，",l,386);x.fillText("你要陪我。",l,414);
   x.save();x.translate(r-70,354);x.rotate(-.24);x.strokeStyle=x.fillStyle="#1c4a96";x.textAlign="center";
   x.lineWidth=5;x.beginPath();x.arc(0,0,68,0,7);x.stroke();x.lineWidth=2.5;x.beginPath();x.arc(0,0,60,0,7);x.stroke();
-  x.font="900 30px "+sans;x.fillText("已蓋章",0,4);x.font="700 18px "+sans;x.fillText(day,0,30);x.restore();
+  x.font="900 30px "+sans;x.fillText("已兌換",0,4);x.font="700 18px "+sans;x.fillText(day,0,30);x.restore();
   return c.toDataURL("image/png");
 }
 const show=()=>{$("copied").textContent="";$("msg-o").hidden=true;if(!$("pop").open)$("pop").showModal();$("pop").scrollTop=0};
@@ -235,7 +235,7 @@ $("form").onsubmit=e=>{
   if(miss){$("err").textContent=miss==="f-name"?"先寫下你的名字":"先寫下想做的事，或抽一張靈感";$(miss).focus();return}
   const d=new Date(),day=d.getFullYear()+"/"+(d.getMonth()+1)+"/"+d.getDate();
   sync();$("t-date").textContent=day;
-  $("msg-o").value=["我要兌換！","","持有人："+val("f-name"),val("f-no")&&"編號："+val("f-no"),"想做的事："+val("f-wish"),"時間："+val("f-when"),val("f-why")&&"一直沒做是因為："+val("f-why"),"蓋章日期："+day,"","說好了，你要陪我。"].filter((x,i)=>x||i===1||i===8).join("\n");
+  $("msg-o").value=["我要兌換！","","持有人："+val("f-name"),val("f-no")&&"編號："+val("f-no"),"想做的事："+val("f-wish"),"時間："+val("f-when"),val("f-why")&&"一直沒做是因為："+val("f-why"),"兌換日期："+day,"","說好了，你要陪我。"].filter((x,i)=>x||i===1||i===8).join("\n");
   const me=run,pic=wait(draw(day).catch(()=>null),6000);
   const pop=async()=>{const u=await pic;if(me!==run)return;$("pic").hidden=!u;$("nopic").hidden=!!u;if(u)$("pic").src=u;ready(u);$("done").hidden=false;show()};
   const T=$("ticket").classList,ink=()=>{$("stamp").hidden=false;T.add("stamped")},end=()=>{T.remove("press","hit");$("dim").classList.remove("on");pop()};
