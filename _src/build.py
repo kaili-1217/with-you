@@ -9,9 +9,9 @@ base=open(R+'/index.html').read()
 def tk(n):return open(f'{R}/_src/tickets/{n}.html').read()
 def svgs(n):return re.findall(r'<svg.*?</svg>',tk(n),re.S)
 def clean(s):return re.sub(r' style="[^"]*"','',s,count=1)
-INFO='<dl class="info"><div><dt>車次</dt><dd>陪你號</dd></div><div><dt>車廂</dt><dd>同一節</dd></div><div><dt>座位</dt><dd>你旁邊</dd></div></dl>'
-ROUTE='<div class="route"><p><strong>想做</strong>一直以來<small>出發</small></p><i aria-hidden="true"></i><p><strong>做到</strong>你說的那天<small>抵達</small></p></div>'
-TRAINCSS='''.route{display:flex;justify-content:center;gap:16px;text-align:center;flex:1 1 250px}.route p{font-weight:700;margin:0}.route strong{display:block;font-size:clamp(46px,7vw,58px);font-weight:900;line-height:1.2}.route small{display:block;font-weight:400;font-size:14px}.route i{flex:none;width:0;height:0;border:14px solid transparent;border-left:24px solid var(--go);border-right:0;margin-top:22px}
+INFO='<dl class="info"><div><dt>車次</dt><dd>陪你耗</dd></div><div><dt>車廂</dt><dd>同一節</dd></div><div><dt>座位</dt><dd>你旁邊</dd></div></dl>'
+ROUTE='<div class="route"><p><strong>下次</strong>再說</p><i aria-hidden="true"></i><p><strong>這次</strong>說走就走</p></div>'
+TRAINCSS='''.route{display:flex;justify-content:center;gap:16px;text-align:center;flex:1 1 250px}.route p{font-weight:700;margin:0}.route strong{display:block;font-size:clamp(46px,7vw,58px);font-weight:900;line-height:1.2}.route p{font-size:20px}.route i{flex:none;width:0;height:0;border:14px solid transparent;border-left:24px solid var(--go);border-right:0;margin-top:22px}
 .info{flex:1 1 170px;margin:0}.info div{display:flex;gap:14px;align-items:baseline;border-bottom:2px solid var(--line);padding:5px 0}.info dt{font-size:14px}.info dd{margin:0;font-size:22px;font-weight:900}
 .up{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;padding:22px 24px}'''
 GRID='''.cells{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0 0;padding-top:12px}.cells dt{font-size:14px}.cells dd{margin:0;font-size:22px;font-weight:900;line-height:1.35}@media(max-width:480px){.cells{grid-template-columns:repeat(2,minmax(0,1fr))}}'''
@@ -28,12 +28,12 @@ T={
   main=lambda:'<div class="bar"><span>WITH YOU AIRLINES</span><small>BOARDING PASS　SEAT CONFIRMED</small></div><div class="words"><div class="fly"><p>DEPARTURE<strong>SOFA</strong>沙發</p>'+clean(svgs('Boarding')[0])+'<p>ARRIVAL<strong>ANYWHERE</strong>任何地方</p></div><h1>你一直想做的那件事，我陪你。</h1>'+cells([('TRAVEL WITH','我'),('SEAT','你旁邊'),('BOARDING TIME','你說了算'),('BAGGAGE','好心情')])+'</div>',
   hide='h1',slot=dict(x=43,y=222,w=684,h=100,max=42,color='#0f2a5c',label='DESTINATION',lc='#1f5fd0'),side=dict(bg='#eaf2ff',line='#1f5fd0',label='#1f5fd0',ink='#0f2a5c',stamp='#1f5fd0')),
 'train':dict(src='TrainNew',title='火車票',vars='--red:#2b1a3a;--deep:#130a1b;--blue:#cf4310;--sun:#ffb21a;--paper:#fff;--ink:#2b1a3a;--on:#fff;--label:#b83a0c;--go:#cf4310;--line:#f3b79d',
-  hi='各位旅客，開往「做到」的列車即將進站。',stub=('乘客','票號','想做的事'),when='發車時間',pad='剪票處',go='剪票上車',done='剪好了，還差最後一步',form='寫下你想做的那件事',
+  hi='各位旅客請注意，開往「實現」的列車即將進站，請準備上車。',stub=('乘客','票號','想做的事'),when='發車時間',pad='剪票處',go='剪票上車',done='剪好了，還差最後一步',form='寫下你想做的那件事',
   css=TRAINCSS+'.main{display:flex;flex-direction:column}.low{flex:1;display:flex;flex-direction:column;justify-content:space-between;background:#cf4310;color:#fff;padding-top:16px}.low h1{font-size:clamp(22px,4.4vw,31px);padding:0 24px;margin-bottom:-8px}.low svg{margin-top:0}',
   main=lambda:'<div class="up">'+ROUTE+INFO+'</div><div class="low"><h1>你一直想做的那件事，我陪你。</h1>'+clean([x for x in svgs('TrainNew') if '180' in x and 'viewBox="0 0 764 180"' in x][0]).replace('viewBox="0 0 764 180"','viewBox="0 62 764 116"')+'</div>',
   hide='div[style*="flex-grow: 1; position: relative"] > p',slot=dict(x=39,y=278,w=690,h=62,max=38,color='#ffffff',label='',mid=1),side=dict(bg='#ffffff',line='#cf4310',label='#cf4310',ink='#2b1a3a',stamp='#cf4310',foot='#cf4310')),
 'train-view':dict(src='TrainView',title='火車票',vars='--red:#0e3338;--deep:#061a1d;--blue:#0b6b6b;--sun:#ffd34d;--paper:#fff;--ink:#0e3338;--on:#fff;--label:#0b6b6b;--go:#ef6a3a;--line:#9fd4d2',
-  hi='各位旅客，開往「做到」的列車即將進站。',stub=('乘客','票號','想做的事'),when='發車時間',pad='剪票處',go='剪票上車',done='剪好了，還差最後一步',form='寫下你想做的那件事',
+  hi='各位旅客請注意，開往「實現」的列車即將進站，請準備上車。',stub=('乘客','票號','想做的事'),when='發車時間',pad='剪票處',go='剪票上車',done='剪好了，還差最後一步',form='寫下你想做的那件事',
   css=TRAINCSS+'.low{background:#0b6b6b;color:#fff;padding:12px 24px}.low h1{font-size:clamp(20px,3.4vw,25px)}',
   main=lambda:clean(svgs('TrainView')[0])+'<div class="up">'+ROUTE+INFO+'</div><div class="low"><h1>你一直想做的那件事，我陪你。</h1></div>',
   hide='div[style*="height: 50px"][style*="background: #0b6b6b"] > span',slot=dict(x=32,y=399,w=700,h=44,max=30,color='#ffffff',label='',mid=1),side=dict(bg='#ffffff',line='#0b6b6b',label='#0b6b6b',ink='#0e3338',stamp='#0b6b6b')),
