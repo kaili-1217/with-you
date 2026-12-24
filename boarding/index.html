@@ -50,18 +50,18 @@ button.go{background:var(--blue);color:#fff}
 @media(max-width:640px){.ticket{grid-template-columns:minmax(0,1fr)}.stub{border-left:0;border-top:3px dashed var(--red)}.torn .stub{transform:translateY(12px);rotate:-1.5deg}}
 </style>
 <style>
-.stub{background:#eaf2ff}.main{display:flex;flex-direction:column}.main .words{flex:1;display:flex;flex-direction:column;justify-content:space-between}.bar{background:#1f5fd0;color:#fff;padding:12px 24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;font-weight:900;font-size:19px}.bar small{font-size:15px;font-weight:700;align-self:center}.fly{display:flex;align-items:center;justify-content:space-between;gap:10px}.fly p{margin:0;font-size:14px}.fly strong{display:block;font-size:clamp(27px,6.4vw,52px);font-weight:900;line-height:1.2;white-space:nowrap}.main .fly svg{flex:0 1 150px;width:0;min-width:56px}.words h1{font-size:clamp(21px,3.4vw,27px);margin-top:16px}.cells{border-top:2px solid #1f5fd0;margin-top:14px}.cells{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0 0;padding-top:12px}.cells dt{font-size:14px}.cells dd{margin:0;font-size:22px;font-weight:900;line-height:1.35}@media(max-width:480px){.cells{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stub{background:#eaf2ff}.main{display:flex;flex-direction:column}.main .words{flex:1;display:flex;flex-direction:column;justify-content:space-between}.bar{background:#1f5fd0;color:#fff;padding:12px 24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;font-weight:900;font-size:19px}.bar small{font-size:15px;font-weight:700;align-self:center}.fly{display:flex;align-items:center;justify-content:space-between;gap:10px}.fly p{flex:none;margin:0;font-size:14px}.fly strong{display:block;font-size:clamp(23px,6vw,46px);font-weight:900;line-height:1.2;white-space:nowrap}.main .fly svg{flex:0 1 150px;width:0;min-width:40px}.words h1{font-size:clamp(21px,3.4vw,27px);margin-top:16px}.cells{border-top:2px solid #1f5fd0;margin-top:14px}.cells{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0 0;padding-top:12px}.cells dt{font-size:14px}.cells dd{margin:0;font-size:22px;font-weight:900;line-height:1.35}@media(max-width:480px){.cells{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <div id="dim"></div>
 <section class="top">
-  <p>最後登機廣播：你一直想做的那件事，準備起飛。</p>
+  <p>各位旅客您好，本航班即將啟程，請繫妥您的安全帶。</p>
   <div class="ticket" id="ticket">
-    <div class="main"><div class="bar"><span>陪你航空　登機證</span><small>機位已保留，我跟你一起</small></div><div class="words"><div class="fly"><p>出發<strong>沙發</strong></p><svg aria-hidden="true" viewBox="0 0 190 90"><path d="M6 80Q95-10 184 80" fill="none" stroke="#1f5fd0" stroke-width="4" stroke-dasharray="4 11" stroke-linecap="round"></path><circle cx="6" cy="80" r="6" fill="#1f5fd0"></circle><circle cx="184" cy="80" r="6" fill="#ff7a3d"></circle><path d="M126 35q8 0 8 5t-8 5h-20l-17 25h-9l8-25H70l-8 10h-7l5-15-5-15h7l8 10h18l-8-25h9l17 25z" fill="#1f5fd0"></path></svg><p>抵達<strong>任何地方</strong></p></div><h1>你一直想做的那件事，我陪你。</h1><dl class="cells"><div><dt>同行旅客</dt><dd>我</dd></div><div><dt>座位</dt><dd>你旁邊</dd></div><div><dt>登機時間</dt><dd>你說了算</dd></div><div><dt>行李</dt><dd>帶心情</dd></div></dl></div></div>
+    <div class="main"><div class="bar"><span>WITH YOU AIRLINES</span><small>BOARDING PASS　SEAT CONFIRMED</small></div><div class="words"><div class="fly"><p>DEPARTURE<strong>SOFA</strong>沙發</p><svg aria-hidden="true" viewBox="0 0 190 90"><path d="M6 80Q95-10 184 80" fill="none" stroke="#1f5fd0" stroke-width="4" stroke-dasharray="4 11" stroke-linecap="round"></path><circle cx="6" cy="80" r="6" fill="#1f5fd0"></circle><circle cx="184" cy="80" r="6" fill="#ff7a3d"></circle><path d="M126 35q8 0 8 5t-8 5h-20l-17 25h-9l8-25H70l-8 10h-7l5-15-5-15h7l8 10h18l-8-25h9l17 25z" fill="#1f5fd0"></path></svg><p>ARRIVAL<strong>ANYWHERE</strong>任何地方</p></div><h1>你一直想做的那件事，我陪你。</h1><dl class="cells"><div><dt>TRAVEL WITH</dt><dd>我</dd></div><div><dt>SEAT</dt><dd>你旁邊</dd></div><div><dt>BOARDING TIME</dt><dd>你說了算</dd></div><div><dt>BAGGAGE</dt><dd>好心情</dd></div></dl></div></div>
     <div class="stub" id="stub">
-      <div><b>旅客姓名</b><span class="hand" id="t-name"></span></div>
-      <div><b>航班編號</b><span class="hand" id="t-no"></span></div>
-      <div><b>目的地</b><span class="hand" id="t-wish"></span></div>
-      <div class="pad">報到章
+      <div><b>PASSENGER</b><span class="hand" id="t-name"></span></div>
+      <div><b>FLIGHT NO.</b><span class="hand" id="t-no"></span></div>
+      <div><b>DESTINATION</b><span class="hand" id="t-wish"></span></div>
+      <div class="pad">CHECK-IN
         <div class="stamp" id="stamp" hidden>已兌換<small id="t-date"></small></div>
         <svg class="tool" viewBox="0 0 120 180" aria-hidden="true"><path d="M42 50q18 14 36 0l8 82H34z" fill="#a8642f"/><path d="M64 56q8-1 14-6l8 82H68z" fill="#7d4520"/><circle cx="60" cy="32" r="29" fill="#c07a3e"/><path d="M68 4a29 29 0 0 1 0 56q14-26 0-56z" fill="#96562a"/><ellipse cx="49" cy="22" rx="8" ry="5" fill="#e2a468"/><rect x="14" y="130" width="92" height="26" rx="6" fill="#2a1614"/><rect x="8" y="154" width="104" height="18" rx="4" style="fill:var(--blue)"/></svg>
       </div>
@@ -163,7 +163,7 @@ function sync(){
 const wait=(p,ms)=>Promise.race([p,new Promise(f=>setTimeout(f,ms))]);
 async function draw(day){
   // 橫式票券：左側主券為預先產生的 main.png，願望與副券在這裡寫上去
-  const C={"names": ["旅客姓名", "航班編號"], "when": "登機時間", "slot": {"x": 43, "y": 208, "w": 684, "h": 112, "max": 42, "color": "#0f2a5c", "label": "目的地", "lc": "#1f5fd0"}, "side": {"bg": "#eaf2ff", "line": "#1f5fd0", "label": "#1f5fd0", "ink": "#0f2a5c", "stamp": "#1f5fd0"}},S=2,M=30,W=1080,H=450,TX=767,sans='"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif',hand='"LXGW WenKai TC",'+sans;
+  const C={"names": ["PASSENGER", "FLIGHT NO."], "when": "DATE", "slot": {"x": 43, "y": 222, "w": 684, "h": 100, "max": 42, "color": "#0f2a5c", "label": "DESTINATION", "lc": "#1f5fd0"}, "side": {"bg": "#eaf2ff", "line": "#1f5fd0", "label": "#1f5fd0", "ink": "#0f2a5c", "stamp": "#1f5fd0"}},S=2,M=30,W=1080,H=450,TX=767,sans='"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif',hand='"LXGW WenKai TC",'+sans;
   const one=i=>val(i).replace(/\s+/g," "),wish=one("f-wish"),why=one("f-why"),foot=why?74:M;
   const rows=[[C.names[0],one("f-name")],[C.names[1],one("f-no")],[C.when,val("f-when")]].filter(r=>r[1]),all=wish+why+day+rows.flat().join("");
   const im=new Image();im.src="main.png";
